@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.env
+.ruff_cache/
+*.txt
+!requirements.txt
+!robots.txt
+
+# Local AI assistant configuration
+.agents/
+
+# Editor settings
+.vscode/

@@ -1,0 +1,65 @@
+# YouTube Scrapper
+
+Ask questions about public YouTube videos and playlists. The app generates timestamped transcripts with Gemini, answers from the imported material, and shows citations that open the relevant point in the embedded player.
+
+## Using the app
+
+1. Import a public video or playlist from the Search box or the dedicated import form. The hosted app does not require an access code.
+2. Wait for the transcript to finish, then ask a question about the imported videos. Select a video to browse its transcript.
+3. Click a transcript line or an answer citation to seek to that moment. Gemini-generated timestamps are approximate.
+
+If the host cannot read a single video's duration, enter its exact duration under **Import options**. The defaults are **10 videos per playlist** and **60 minutes per video**. Imports can take several minutes, especially for long lectures. Videos that cannot be processed are reported separately.
+
+## How it works
+
+| Mode | Import and search |
+| --- | --- |
+| **Public video and playlist imports** | FastAPI validates YouTube URLs. yt-dlp, or the optional YouTube Data API, looks up metadata. Gemini transcribes each public video in bounded time windows. Answers are generated from the selected cached transcripts with timestamp citations. |
+| **Built-in lecture collection** | An optional pre-indexed collection uses faster-whisper, a configured embedding model, and Qdrant for retrieval. It is separate from public imports, which do not write to the Qdrant index. |
+
+The frontend uses native JavaScript and the YouTube IFrame Player API. Transcripts for public imports are held in memory; restarting the service or evicting a transcript can require re-importing.
+
+## Run locally
+
+Requires Python 3.11 or 3.12 and [uv](https://docs.astral.sh/uv/).
+
+```bash
+git clone https://github.com/aryan11singh/Youtube-Scrapper.git
+cd Youtube-Scrapper
+uv sync
+```
+
+Create a local `.env` from [the example](.env.example). For link imports, set:
+
+```ini
+YTRAG_ENABLE_LINK_MODE=1
+GEMINI_API_KEY=replace_with_your_server_key
+```
+
+Start the server:
+
+```bash
+uv run uvicorn api.main:app --host 0.0.0.0 --port 8000
+```
+
+Open `http://localhost:8000`. The built-in collection has a separate setup documented in [SETUP.md](SETUP.md).
+
+## Server configuration
+
+| Setting | Purpose |
+| --- | --- |
+| `GEMINI_API_KEY` | Server credential for transcription and link-mode Q&A. Do not commit it or expose it to the browser. |
+| `YTRAG_LINK_ACCESS_CODE` | Optional. Leave it unset to allow public imports and automatically begin importing on paste. Set it to restrict imports on your deployment. |
+| `YOUTUBE_DATA_API_KEY` | Optional YouTube Data API v3 credential for metadata when the hosting provider cannot retrieve it with yt-dlp. |
+| `YTRAG_LINK_MAX_VIDEOS`, `YTRAG_LINK_MAX_SECONDS` | Import limits for playlist size and video duration. |
+
+Public imports are rate-limited, but they still use the server's Gemini quota. Source captions are not downloaded by Gemini. Results depend on audio quality, Google API availability, and whether the video owner allows embedded playback.
+
+## Tests
+
+```bash
+uv run --with pytest pytest tests/ -q
+uvx ruff check .
+```
+
+[MIT License](LICENSE)
