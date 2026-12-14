@@ -27,8 +27,9 @@ ENV YTRAG_ROOT=/app/.ytrag \
     HF_HOME=/app/.cache/huggingface \
     FASTEMBED_CACHE_PATH=/app/.cache/fastembed
 
-# Preload the bundled vector index and FastEmbed model so runtime startup is fast.
-RUN mkdir -p /app/.ytrag /app/.cache && \
+# Preload the bundled transcripts, vector index, and FastEmbed model so runtime startup is fast.
+RUN mkdir -p /app/.ytrag/transcripts /app/.cache && \
+    if [ -d transcripts ]; then cp -r transcripts/. /app/.ytrag/transcripts/; fi && \
     PYTHONPATH=/app python -c "from pathlib import Path; from ytrag.index import import_vectors; p = Path('index/vectors.npz'); p.exists() and import_vectors(p)" && \
     chmod -R 777 /app/.ytrag /app/.cache
 
