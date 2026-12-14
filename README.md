@@ -12,10 +12,10 @@ If the host cannot read a single video's duration, enter its exact duration unde
 
 ## How it works
 
-| Mode | Import and search |
-| --- | --- |
+| Mode                                  | Import and search                                                                                                                                                                                                                               |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Public video and playlist imports** | FastAPI validates YouTube URLs. yt-dlp, or the optional YouTube Data API, looks up metadata. Gemini transcribes each public video in bounded time windows. Answers are generated from the selected cached transcripts with timestamp citations. |
-| **Built-in lecture collection** | An optional pre-indexed collection uses faster-whisper, a configured embedding model, and Qdrant for retrieval. It is separate from public imports, which do not write to the Qdrant index. |
+| **Built-in lecture collection**       | An optional pre-indexed collection uses faster-whisper, a configured embedding model, and Qdrant for retrieval. It is separate from public imports, which do not write to the Qdrant index.                                                     |
 
 The frontend uses native JavaScript and the YouTube IFrame Player API. Transcripts for public imports are held in memory; restarting the service or evicting a transcript can require re-importing.
 
@@ -46,12 +46,12 @@ Open `http://localhost:8000`. The built-in collection has a separate setup docum
 
 ## Server configuration
 
-| Setting | Purpose |
-| --- | --- |
-| `GEMINI_API_KEY` | Server credential for transcription and link-mode Q&A. Do not commit it or expose it to the browser. |
-| `YTRAG_LINK_ACCESS_CODE` | Optional. Leave it unset to allow public imports and automatically begin importing on paste. Set it to restrict imports on your deployment. |
-| `YOUTUBE_DATA_API_KEY` | Optional YouTube Data API v3 credential for metadata when the hosting provider cannot retrieve it with yt-dlp. |
-| `YTRAG_LINK_MAX_VIDEOS`, `YTRAG_LINK_MAX_SECONDS` | Import limits for playlist size and video duration. |
+| Setting                                           | Purpose                                                                                                                                     |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GEMINI_API_KEY`                                  | Server credential for transcription and link-mode Q&A. Do not commit it or expose it to the browser.                                        |
+| `YTRAG_LINK_ACCESS_CODE`                          | Optional. Leave it unset to allow public imports and automatically begin importing on paste. Set it to restrict imports on your deployment. |
+| `YOUTUBE_DATA_API_KEY`                            | Optional YouTube Data API v3 credential for metadata when the hosting provider cannot retrieve it with yt-dlp.                              |
+| `YTRAG_LINK_MAX_VIDEOS`, `YTRAG_LINK_MAX_SECONDS` | Import limits for playlist size and video duration.                                                                                         |
 
 Public imports are rate-limited, but they still use the server's Gemini quota. Source captions are not downloaded by Gemini. Results depend on audio quality, Google API availability, and whether the video owner allows embedded playback.
 
