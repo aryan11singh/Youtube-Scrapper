@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: youtube-scrapper
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: YTRAG_ENABLE_LINK_MODE
+        value: "1"
+      - key: GEMINI_API_KEY
+        sync: false
