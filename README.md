@@ -2,6 +2,8 @@
 
 Ask questions about public YouTube videos and playlists. The app generates timestamped transcripts with Gemini, answers from the imported material, and shows citations that open the relevant point in the embedded player.
 
+**Live Demo:** [YouTube Scrapper](https://youtube-scrapper-ica6.onrender.com)
+
 ## Using the app
 
 1. Import a public video or playlist from the Search box or the dedicated import form. The hosted app does not require an access code.
