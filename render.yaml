@@ -2,7 +2,9 @@ services:
   - type: web
     name: youtube-scrapper
     runtime: docker
+    plan: free
     dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
     envVars:
       - key: YTRAG_ENABLE_LINK_MODE
         value: "1"
